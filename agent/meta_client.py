@@ -1,4 +1,5 @@
 import os
+from typing import Optional
 from facebook_business.api import FacebookAdsApi
 from facebook_business.adobjects.adaccount import AdAccount
 from facebook_business.adobjects.campaign import Campaign
@@ -226,7 +227,7 @@ def update_ad_set_status(ad_set_id: str, status: str) -> dict:
 
 
 def update_campaign_budget(
-    campaign_id: str, daily_budget: float | None, lifetime_budget: float | None
+    campaign_id: str, daily_budget: Optional[float], lifetime_budget: Optional[float]
 ) -> dict:
     """Budgets in account currency (dollars). API expects cents as integers."""
     campaign = Campaign(campaign_id)
